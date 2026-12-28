@@ -1,0 +1,6 @@
+{
+  "name": "DevDeep Wedding Invitation",
+  "description": "Royal Indian wedding invitation website for Dewanshu and Deepika, 25 January 2027 in Jodhpur, Rajasthan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

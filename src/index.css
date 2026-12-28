@@ -1,0 +1,176 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-ivory: #FAEDDD;
+    --bg-ivory-soft: #F5E8D6;
+    --burgundy: #641F32;
+    --royal-wine: #461725;
+    --champagne-gold: #C4A46A;
+    --antique-gold: #8C6D36;
+    --muted-sage: #6B735E;
+    --soft-beige: #E8DDCC;
+    --dark-text: #262220;
+  }
+}
+
+html,
+body {
+  background-color: #FAEDDD;
+  color: #262220;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+.font-serif-display {
+  font-family: 'Cormorant Garamond', 'Playfair Display', serif;
+}
+
+.font-hindi {
+  font-family: 'Noto Serif Devanagari', serif;
+}
+
+/* Full-viewport fixed royal Rajasthani border frame built from image_02fc0873.png (565x901) */
+.royal-frame-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-color: #FAEDDD;
+  overflow: hidden;
+}
+
+/* Mobile / Portrait: full-bleed single image fills the entire screen cleanly */
+.royal-frame-mobile {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+}
+
+.royal-frame-left,
+.royal-frame-right,
+.royal-frame-top-center,
+.royal-frame-bottom-center,
+.royal-frame-edge-top,
+.royal-frame-edge-bottom {
+  display: none;
+}
+
+/* Tablet & Desktop: crisp un-stretched edge strips + centered arch & lotuses from image_02fc0873.png */
+@media (min-width: 768px) {
+  .royal-frame-mobile {
+    display: none;
+  }
+
+  .royal-frame-left,
+  .royal-frame-right,
+  .royal-frame-top-center,
+  .royal-frame-bottom-center {
+    display: block;
+    position: absolute;
+    background-image: url('/assets/aistudio/image_02fc0873.png');
+    background-repeat: no-repeat;
+    background-size: calc(100vh * 565 / 901) 100vh;
+  }
+
+  /* Left border: top-left door + floral vine + pink jharokha + bottom-left door */
+  .royal-frame-left {
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: calc(100vh * 182 / 901);
+    background-position: left center;
+    -webkit-mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 84%, transparent 100%);
+  }
+
+  /* Right border: top-right door + floral vine + pink jharokha + bottom-right door */
+  .royal-frame-right {
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: calc(100vh * 182 / 901);
+    background-position: right center;
+    -webkit-mask-image: linear-gradient(to left, #000 84%, transparent 100%);
+    mask-image: linear-gradient(to left, #000 84%, transparent 100%);
+  }
+
+  /* Top-center arched golden door */
+  .royal-frame-top-center {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100vh * 214 / 901);
+    height: calc(100vh * 172 / 901);
+    background-position: center top;
+    -webkit-mask-image: radial-gradient(ellipse 52% 96% at 50% 4%, #000 72%, transparent 100%);
+    mask-image: radial-gradient(ellipse 52% 96% at 50% 4%, #000 72%, transparent 100%);
+    opacity: 0.72;
+  }
+
+  /* Bottom-center lotus motif */
+  .royal-frame-bottom-center {
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100vh * 290 / 901);
+    height: calc(100vh * 155 / 901);
+    background-position: center bottom;
+    -webkit-mask-image: radial-gradient(ellipse 50% 96% at 50% 96%, #000 68%, transparent 100%);
+    mask-image: radial-gradient(ellipse 50% 96% at 50% 96%, #000 68%, transparent 100%);
+    opacity: 0.78;
+  }
+
+  /* Continuous delicate gold frame lines connecting left & right borders across full width */
+  .royal-frame-edge-top,
+  .royal-frame-edge-bottom {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(196, 164, 106, 0.55) 14%,
+      rgba(196, 164, 106, 0.55) 86%,
+      transparent 100%
+    );
+  }
+
+  .royal-frame-edge-top {
+    top: calc(100vh * 6 / 901);
+  }
+
+  .royal-frame-edge-bottom {
+    bottom: calc(100vh * 6 / 901);
+  }
+}
+
+/* Custom scrollbar for royal aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAEDDD;
+}
+::-webkit-scrollbar-thumb {
+  background: #C4A46A;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #641F32;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
